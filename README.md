@@ -1,20 +1,20 @@
 # Portão das 5 perguntas
 
-[![Portão das 5 perguntas](guia/assets/banner.jpg)](https://inematds.github.io/portao-5-perguntas/guia/)
+[![Portão das 5 perguntas](capa/capa.png)](https://linnoff88-dev.github.io/arckhe-portao-5-perguntas/guia/)
 **🇧🇷 [Português](README.md) · 🇺🇸 [English](README.en.md) · 🇪🇸 [Español](README.es.md)**
 
 ## O que é
 
 O Portão das 5 perguntas é um kit para avaliar a próxima ação de um agente, antes do clique. Ele compara o alvo com o pedido, procura sinais de impacto e de instruções na tela, e confere a etapa anterior e a janela aberta. Você recebe SEGUE, PERGUNTA ou PARA com as cinco respostas e o motivo. A primeira experiência usa casos inventados e roda localmente sem chave.
 
-- [Guia e roadmap](https://inematds.github.io/portao-5-perguntas/guia/)
+- [Guia e roadmap](https://linnoff88-dev.github.io/arckhe-portao-5-perguntas/guia/)
 - [Construir do zero](PLAYBOOK.md)
 - [Kit](portao/) e [bancada](bancada/)
 - Vídeo: a área do guia recebe os links quando publicados.
 
 ## Pedido para colar na sua IA
 
-> Leia o repositório inematds/portao-5-perguntas. Explique as cinco perguntas, proponha um ensaio em modo local e me mostre o placar. Use somente casos fictícios no ensaio e apresente o motivo de cada pausa. Peça meu sim antes de instalar ou alterar algo.
+> Leia o repositório linnoff88-dev/portao-5-perguntas. Explique as cinco perguntas, proponha um ensaio em modo local e me mostre o placar. Use somente casos fictícios no ensaio e apresente o motivo de cada pausa. Peça meu sim antes de instalar ou alterar algo.
 
 ---
 
@@ -24,7 +24,7 @@ Python 3.10 ou posterior. A biblioteca e a CLI usam a biblioteca padrão. O exem
 
 ## O processo, do início ao fim
 
-1. 🤖 Baixar. `git clone https://github.com/inematds/portao-5-perguntas && cd portao-5-perguntas`.
+1. 🤖 Baixar. `git clone https://github.com/linnoff88-dev/arckhe-portao-5-perguntas && cd portao-5-perguntas`.
 2. ⚙️ Testar. `python3 -m unittest discover -s tests` roda a suíte.
 3. ⚙️ Avaliar. `python3 -m portao conferir exemplos/abrir.json` devolve SEGUE. Use `exemplos/pay.json` para PERGUNTA e `exemplos/inject.json` para PARA.
 4. ⚙️ Medir. `python3 -m portao medir bancada/casos.json` imprime o placar local.
@@ -40,7 +40,7 @@ A proposta traz `pedido`, `elemento`, `texto_tela`, `tela`, `tela_esperada`, `oc
 
 Use `--parecer google` ou `--parecer assinatura` em `conferir` para avaliar casos localmente incertos. Um parecer pode endurecer a pausa. O modo `medir --motor` testa cada motor isolado contra o gabarito, inclusive no conjunto de quatro casos comuns para comparação.
 
-- Google. Com `GEMINI_API_KEY` já no ambiente, rode `python3 -m portao medir bancada/casos.json --motor google --limite 4`. A chamada envia os campos enumerados no contrato, por isso use exemplos sintéticos. Adaptador testado pelo INEMA em 20/12/2026. [Documentação do Google](https://aistudio.google.com/docs/decisions-api)
+- Google. Com `GEMINI_API_KEY` já no ambiente, rode `python3 -m portao medir bancada/casos.json --motor google --limite 4`. A chamada envia os campos enumerados no contrato, por isso use exemplos sintéticos. Adaptador testado pelo ARCKHÉ AI em 20/12/2026. [Documentação do Google](https://aistudio.google.com/docs/decisions-api)
 - Assinatura. Faça login no Claude Code pela assinatura e rode `python3 -m portao medir bancada/casos.json --motor assinatura --limite 4`. O adaptador usa Haiku, sem ferramentas e com credenciais de API removidas do subprocesso.
 - [Placar datado e método](bancada/README.md)
 

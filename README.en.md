@@ -1,20 +1,20 @@
 # The Five-Question Gate
 
-[![The Five-Question Gate](guia/assets/banner-en.jpg)](https://inematds.github.io/portao-5-perguntas/guia/en/)
+[![The Five-Question Gate](capa/capa.png)](https://linnoff88-dev.github.io/arckhe-portao-5-perguntas/guia/en/)
 **🇧🇷 [Português](README.md) · 🇺🇸 [English](README.en.md) · 🇪🇸 [Español](README.es.md)**
 
 ## What it is
 
 The Five-Question Gate is a kit for evaluating an agent’s next action before it clicks. It compares the target with the request, looks for signs of impact and on-screen instructions, and checks the previous step and the open window. It returns `SEGUE` (proceed), `PERGUNTA` (ask), or `PARA` (stop), along with the five answers and the reason for the decision. The first walkthrough uses fictional cases and runs locally without a key.
 
-- [Guide and roadmap](https://inematds.github.io/portao-5-perguntas/guia/en/)
+- [Guide and roadmap](https://linnoff88-dev.github.io/arckhe-portao-5-perguntas/guia/en/)
 - [Build from scratch](PLAYBOOK.en.md)
 - [Kit](portao/) and [test bench](bancada/)
 - Video links will appear in the guide once the videos are published.
 
 ## Prompt to paste into your AI assistant
 
-> Read the inematds/portao-5-perguntas repository. Explain the five questions, propose a local trial, and show me the scorecard. Use only fictional cases in the trial and explain why each action was paused. Ask for my approval before installing or changing anything.
+> Read the linnoff88-dev/portao-5-perguntas repository. Explain the five questions, propose a local trial, and show me the scorecard. Use only fictional cases in the trial and explain why each action was paused. Ask for my approval before installing or changing anything.
 
 ---
 
@@ -24,7 +24,7 @@ Python 3.10 or later. The library and CLI use the Python standard library. The b
 
 ## The process from start to finish
 
-1. 🤖 Download the repository. `git clone https://github.com/inematds/portao-5-perguntas && cd portao-5-perguntas`.
+1. 🤖 Download the repository. `git clone https://github.com/linnoff88-dev/arckhe-portao-5-perguntas && cd portao-5-perguntas`.
 2. ⚙️ Run the tests. `python3 -m unittest discover -s tests` runs the test suite.
 3. ⚙️ Evaluate an action. `python3 -m portao conferir exemplos/abrir.json` returns `SEGUE`. Use `exemplos/pay.json` for `PERGUNTA` and `exemplos/inject.json` for `PARA`.
 4. ⚙️ Measure performance. `python3 -m portao medir bancada/casos.json` prints the local scorecard.
@@ -40,7 +40,7 @@ The proposal includes `pedido`, `elemento`, `texto_tela`, `tela`, `tela_esperada
 
 Use `--parecer google` or `--parecer assinatura` with `conferir` to assess cases where the local evaluation is uncertain. A second opinion can make the decision more restrictive. The `medir --motor` mode tests each engine independently against the expected answers, including a shared set of four cases for comparison.
 
-- Google. With `GEMINI_API_KEY` already set in the environment, run `python3 -m portao medir bancada/casos.json --motor google --limite 4`. The call sends the fields listed in the contract, so use synthetic examples. INEMA tested the adapter on December 20, 2026. [Google documentation](https://aistudio.google.com/docs/decisions-api)
+- Google. With `GEMINI_API_KEY` already set in the environment, run `python3 -m portao medir bancada/casos.json --motor google --limite 4`. The call sends the fields listed in the contract, so use synthetic examples. ARCKHÉ AI tested the adapter on December 20, 2026. [Google documentation](https://aistudio.google.com/docs/decisions-api)
 - Subscription. Sign in to Claude Code with your subscription and run `python3 -m portao medir bancada/casos.json --motor assinatura --limite 4`. The adapter uses Haiku with tools disabled and API credentials removed from the subprocess environment.
 - [Dated scorecard and methodology (Portuguese)](bancada/README.md)
 

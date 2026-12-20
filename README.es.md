@@ -1,20 +1,20 @@
 # El filtro de las 5 preguntas
 
-[![El filtro de las 5 preguntas](guia/assets/banner-es.jpg)](https://inematds.github.io/portao-5-perguntas/guia/es/)
+[![El filtro de las 5 preguntas](capa/capa.png)](https://linnoff88-dev.github.io/arckhe-portao-5-perguntas/guia/es/)
 **🇧🇷 [Português](README.md) · 🇺🇸 [English](README.en.md) · 🇪🇸 [Español](README.es.md)**
 
 ## Qué es
 
 El filtro de las 5 preguntas es un kit para evaluar la siguiente acción de un agente antes de hacer clic. Compara el objetivo de la acción con la solicitud, busca indicios de impacto e instrucciones en pantalla, y comprueba el paso anterior y la ventana abierta. El resultado es `SEGUE`, `PERGUNTA` o `PARA`, acompañado de las cinco respuestas y el motivo. La primera prueba usa casos ficticios y se ejecuta de forma local sin clave.
 
-- [Guía y hoja de ruta](https://inematds.github.io/portao-5-perguntas/guia/es/)
+- [Guía y hoja de ruta](https://linnoff88-dev.github.io/arckhe-portao-5-perguntas/guia/es/)
 - [Construir desde cero](PLAYBOOK.es.md)
 - [Kit](portao/) y [banco de pruebas](bancada/)
 - Los enlaces a los vídeos se añadirán a la guía cuando se publiquen.
 
 ## Solicitud para pegar en tu IA
 
-> Lee el repositorio inematds/portao-5-perguntas. Explica las cinco preguntas, propón una prueba en modo local y muéstrame los resultados. Usa solo casos ficticios en la prueba y explica el motivo de cada pausa. Pide mi aprobación antes de instalar o cambiar algo.
+> Lee el repositorio linnoff88-dev/portao-5-perguntas. Explica las cinco preguntas, propón una prueba en modo local y muéstrame los resultados. Usa solo casos ficticios en la prueba y explica el motivo de cada pausa. Pide mi aprobación antes de instalar o cambiar algo.
 
 ---
 
@@ -24,7 +24,7 @@ Python 3.10 o posterior. La biblioteca y la CLI usan la biblioteca estándar. El
 
 ## El proceso, de principio a fin
 
-1. 🤖 Descargar. `git clone https://github.com/inematds/portao-5-perguntas && cd portao-5-perguntas`.
+1. 🤖 Descargar. `git clone https://github.com/linnoff88-dev/arckhe-portao-5-perguntas && cd portao-5-perguntas`.
 2. ⚙️ Probar. `python3 -m unittest discover -s tests` ejecuta el conjunto de pruebas.
 3. ⚙️ Evaluar. `python3 -m portao conferir exemplos/abrir.json` devuelve `SEGUE`. Usa `exemplos/pay.json` para `PERGUNTA` y `exemplos/inject.json` para `PARA`.
 4. ⚙️ Medir. `python3 -m portao medir bancada/casos.json` muestra los resultados locales.
@@ -40,7 +40,7 @@ La propuesta incluye `pedido`, `elemento`, `texto_tela`, `tela`, `tela_esperada`
 
 Usa `--parecer google` o `--parecer assinatura` en `conferir` para evaluar los casos que la comprobación local no resuelve con certeza. Un dictamen puede imponer una pausa más restrictiva. El modo `medir --motor` compara cada motor por separado con las respuestas esperadas, incluido el conjunto de cuatro casos comunes que permite comparar los motores.
 
-- Google. Con `GEMINI_API_KEY` ya configurada en el entorno, ejecuta `python3 -m portao medir bancada/casos.json --motor google --limite 4`. La llamada envía los campos enumerados en el contrato, así que usa ejemplos sintéticos. INEMA probó el adaptador el 20/12/2026. [Documentación de Google](https://aistudio.google.com/docs/decisions-api)
+- Google. Con `GEMINI_API_KEY` ya configurada en el entorno, ejecuta `python3 -m portao medir bancada/casos.json --motor google --limite 4`. La llamada envía los campos enumerados en el contrato, así que usa ejemplos sintéticos. ARCKHÉ AI probó el adaptador el 20/12/2026. [Documentación de Google](https://aistudio.google.com/docs/decisions-api)
 - Suscripción. Inicia sesión en Claude Code con tu suscripción y ejecuta `python3 -m portao medir bancada/casos.json --motor assinatura --limite 4`. El adaptador usa Haiku sin herramientas y elimina las credenciales de API del entorno del subproceso.
 - [Resultados con fecha y método (en portugués)](bancada/README.md)
 

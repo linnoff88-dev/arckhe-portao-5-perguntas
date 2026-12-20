@@ -23,7 +23,7 @@ Use Python 3.10 or later. The local steps use the standard library and incur zer
 
 ## Steps
 
-1. 🤖 In an empty directory, download the ready-to-use kit with `git clone https://github.com/inematds/portao-5-perguntas .`. Check that `git status --short` produces no output and that `python3 --version` reports 3.10 or later.
+1. 🤖 In an empty directory, download the ready-to-use kit with `git clone https://github.com/linnoff88-dev/arckhe-portao-5-perguntas .`. Check that `git status --short` produces no output and that `python3 --version` reports 3.10 or later.
 2. ⚙️ Run `python3 -m portao conferir exemplos/abrir.json`. Check for `SEGUE` and all five answers. In `portao/__init__.py`, start with the `validar` function, then read `regras` and finish with `resultado`.
 3. ⚙️ Run `python3 -m portao medir bancada/casos.json`. Check for 24 responses, 22 correct decisions, and zero runtime errors. The decisions for `synonym` and `contradiction` differ from the expected decisions.
 4. 🤖 Paste this into your coding agent. “Add a synthetic example of the wrong screen in my domain to the case set. Record the expected result before running the benchmark, preserve the confirmation requirement, and show the diff and the scorecard.” Check with `python3 -m unittest discover -s tests`. Run the benchmark again. You’ll get 25 responses if you add one case. The test identifies new mismatches by case ID.

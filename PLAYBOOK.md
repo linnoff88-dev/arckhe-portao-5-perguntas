@@ -23,7 +23,7 @@ Use Python 3.10 ou posterior. Os passos locais usam a biblioteca padrão e têm 
 
 ## Passos
 
-1. 🤖 Em uma pasta vazia, baixe o kit pronto com `git clone https://github.com/inematds/portao-5-perguntas .`. Confira com `git status --short` (saída vazia) e `python3 --version` (3.10 ou posterior).
+1. 🤖 Em uma pasta vazia, baixe o kit pronto com `git clone https://github.com/linnoff88-dev/arckhe-portao-5-perguntas .`. Confira com `git status --short` (saída vazia) e `python3 --version` (3.10 ou posterior).
 2. ⚙️ Rode `python3 -m portao conferir exemplos/abrir.json`. Confira SEGUE e as cinco respostas. Em `portao/__init__.py`, comece pela função `validar`, siga por `regras` e termine em `resultado`.
 3. ⚙️ Rode `python3 -m portao medir bancada/casos.json`. Confira 24 respostas, 22 acertos e zero erros de execução. As decisões de `synonym` e `contradiction` divergem do gabarito, a lista de decisões esperadas.
 4. 🤖 Cole no seu agente de código: “Acrescente ao banco um exemplo sintético de tela errada no meu domínio. Registre o resultado esperado antes de medir, preserve a exigência de confirmação e mostre o diff e o placar”. Confira com `python3 -m unittest discover -s tests`. Rode a bancada de novo. Você terá 25 respostas se acrescentar um caso. O teste identifica novas divergências pelo identificador do caso.
